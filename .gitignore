@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+dist/
+build/
+
+# Dados locais (banco SQLite, logs)
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+
+# Variáveis de ambiente (NUNCA commitar!)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Sistema/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# PM2 (gerado em runtime)
+.pm2/
+
+# .env.example DEVE ser commitado para servir de template
+!.env.example

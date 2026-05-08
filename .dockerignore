@@ -1,0 +1,8 @@
+node_modules
+.git
+data
+logs
+*.log
+.env
+.env.example
+sdk/creatorsapi-nodejs-sdk.zip

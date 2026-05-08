@@ -1,0 +1,16 @@
+app = 'anime-deals-bot'
+primary_region = 'gru'
+
+[build]
+
+[env]
+  DATA_DIR = '/data'
+  NODE_ENV = 'production'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'
+  cpus = 1
+
+[processes]
+  app = "npx tsx src/index.ts"

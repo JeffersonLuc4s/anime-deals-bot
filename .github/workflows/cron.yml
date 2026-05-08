@@ -1,0 +1,70 @@
+name: Run Anime Deals Bot
+
+on:
+  schedule:
+    # Horário UTC (Brasília = UTC-3)
+    - cron: "0 13 * * *"   # 10:00 BRT
+    - cron: "0 19 * * *"   # 16:00 BRT
+    - cron: "0 1 * * *"    # 22:00 BRT
+  workflow_dispatch:        # Permite rodar manualmente pelo painel do GitHub
+
+concurrency:
+  group: anime-deals-bot
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run bot (single execution)
+        env:
+          # Modo de execução
+          RUN_ONCE: "true"
+          NODE_ENV: production
+          SCHEDULER_ENABLED: "false"
+
+          # Telegram
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_IDS: ${{ secrets.TELEGRAM_CHANNEL_IDS }}
+
+          # Afiliados
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
+          MERCADOLIVRE_AFFILIATE_ID: ${{ secrets.MERCADOLIVRE_AFFILIATE_ID }}
+
+          # Amazon Creators API
+          AMAZON_CLIENT_ID: ${{ secrets.AMAZON_CLIENT_ID }}
+          AMAZON_CLIENT_SECRET: ${{ secrets.AMAZON_CLIENT_SECRET }}
+          AMAZON_API_VERSION: "3.1"
+
+          # Mercado Livre OAuth (opcional)
+          ML_APP_ID: ${{ secrets.ML_APP_ID }}
+          ML_APP_SECRET: ${{ secrets.ML_APP_SECRET }}
+
+          # Anthropic (opcional)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+          # Turso (banco persistente — obrigatório)
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+
+          # Configs
+          MAX_POSTS_PER_DAY: "9999"
+          MIN_DISCOUNT_PERCENT: "50"
+          ANTI_SPAM_DAYS: "3"
+        run: npx tsx src/index.ts
