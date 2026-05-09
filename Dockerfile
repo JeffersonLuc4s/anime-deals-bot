@@ -1,22 +1,10 @@
 FROM node:20-slim
 
-# Dependências do sistema para o Chromium
-RUN apt-get update && apt-get install -y \
-    wget \
-    gnupg \
-    ca-certificates \
-    --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install
-
-# Instala o Chromium na versão exata que o Playwright do projeto usa
-RUN npx playwright install --with-deps chromium
-
 COPY . .
+
+RUN npm install --no-audit --no-fund
 
 RUN mkdir -p /data
 
