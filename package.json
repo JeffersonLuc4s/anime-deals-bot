@@ -1,7 +1,7 @@
 {
-  "name": "anime-deals-bot",
+  "name": "makeup-deals-bot",
   "version": "1.0.0",
-  "description": "Bot de promoções de anime para Telegram com afiliados",
+  "description": "Bot de promoções de maquiagem para Telegram com afiliados via Rakuten",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
@@ -14,10 +14,11 @@
     "@anthropic-ai/sdk": "^0.39.0",
     "@libsql/client": "^0.14.0",
     "axios": "^1.7.0",
+    "dotenv": "^16.4.5",
+    "fast-xml-parser": "^5.7.1",
     "grammy": "^1.24.0",
     "node-cron": "^3.0.3",
     "playwright": "^1.44.0",
-    "dotenv": "^16.4.5",
     "winston": "^3.13.0",
     "zod": "^3.23.0"
   },

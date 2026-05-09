@@ -27,5 +27,5 @@ Thumbs.db
 # PM2 (gerado em runtime)
 .pm2/
 
-# .env.example DEVE ser commitado para servir de template
+# .env.example DEVE ser commitado para servir de template no GitHub Actions
 !.env.example
