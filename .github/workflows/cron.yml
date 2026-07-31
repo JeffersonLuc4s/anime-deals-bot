@@ -2,11 +2,10 @@ name: Run Anime Deals Bot
 
 on:
   schedule:
-    # Horário UTC (Brasília = UTC-3)
-    - cron: "0 13 * * *"   # 10:00 BRT
-    - cron: "0 19 * * *"   # 16:00 BRT
-    - cron: "0 1 * * *"    # 22:00 BRT
-  workflow_dispatch:        # Permite rodar manualmente pelo painel do GitHub
+    - cron: "13 11 * * *" # ~08:13 BRT (alvo: 10h)
+    - cron: "27 17 * * *" # ~14:27 BRT (alvo: 16h)
+    - cron: "41 23 * * *" # ~20:41 BRT (alvo: 22h)
+  workflow_dispatch: # Permite rodar manualmente pelo painel do GitHub
 
 concurrency:
   group: anime-deals-bot
