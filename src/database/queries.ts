@@ -77,8 +77,10 @@ export async function wasPostedRecently(pid: string, channelId: string, days: nu
 
 export async function countPostsToday(channelId: string): Promise<number> {
   const db = getDb();
+  // Sem função em volta de posted_at: com date(posted_at) o índice não serve e a consulta
+  // lê a tabela inteira a cada post, gastando a cota de leituras do Turso.
   const result = await db.execute({
-    sql: `SELECT COUNT(*) as cnt FROM posts WHERE channel_id = ? AND date(posted_at) = date('now')`,
+    sql: `SELECT COUNT(*) as cnt FROM posts WHERE channel_id = ? AND posted_at >= date('now')`,
     args: [channelId],
   });
   return Number(result.rows[0]?.cnt ?? 0);

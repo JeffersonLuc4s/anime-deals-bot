@@ -75,6 +75,7 @@ export async function migrate() {
     );
 
     CREATE INDEX IF NOT EXISTS idx_posts_product_channel ON posts(product_id, channel_id, posted_at);
+    CREATE INDEX IF NOT EXISTS idx_posts_channel_date ON posts(channel_id, posted_at);
     CREATE INDEX IF NOT EXISTS idx_price_history_product ON price_history(product_id, recorded_at);
     CREATE INDEX IF NOT EXISTS idx_products_score ON products(score DESC);
   `);
